@@ -1,21 +1,15 @@
-from bs4 import BeautifulSoup
+import numpy as np
 import pandas as pd
 
-html_data = """
-<table>
-<tr><th>Name</th><th>Age</th><th>Marks</th></tr>
-<tr><td>Ram</td><td>20</td><td>85</td></tr>
-<tr><td>Sita</td><td>19</td><td>90</td></tr>
-<tr><td>Ravi</td><td>21</td><td>78</td></tr>
-</table>
-"""
+marks = [85, 90, 78, 88]
+arr = np.array([1, 2, 3, 4, 5])
 
-soup = BeautifulSoup(html_data, 'html.parser')
+data = {'Name': ['Ram','Sita','Ravi'], 'Marks':[85,92,78]}
+df = pd.DataFrame(data)
 
-rows = []
-for tr in soup.find_all('tr'):
-    cols = [td.text for td in tr.find_all(['td','th'])]
-    rows.append(cols)
+matrix = np.array([[1,2],[3,4]])
 
-df = pd.DataFrame(rows[1:], columns=rows[0])
+print(marks)
+print(arr)
 print(df)
+print(matrix)
